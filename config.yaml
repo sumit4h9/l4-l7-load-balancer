@@ -1,0 +1,39 @@
+# Configuration for High-Performance L4/L7 Load Balancer
+mode: l7  # "l7" (HTTP Reverse Proxy) or "l4" (TCP Stream Proxy)
+host: 127.0.0.1
+port: 8080
+
+# Available algorithms:
+# - round_robin
+# - weighted_round_robin
+# - least_connections
+# - consistent_hashing
+algorithm: round_robin
+
+# Rate Limiting (Token Bucket)
+rate_limit:
+  enabled: true
+  capacity: 30       # Maximum burst token capacity
+  refill_rate: 15.0  # Tokens refilled per second
+
+# Active Health Checking
+health_check:
+  enabled: true
+  interval_seconds: 2.5
+  timeout_seconds: 1.0
+  healthy_threshold: 2
+  unhealthy_threshold: 3
+  path: /health
+  use_http: true
+
+# Upstream Backend Pool
+backends:
+  - host: 127.0.0.1
+    port: 8001
+    weight: 1
+  - host: 127.0.0.1
+    port: 8002
+    weight: 2
+  - host: 127.0.0.1
+    port: 8003
+    weight: 1
